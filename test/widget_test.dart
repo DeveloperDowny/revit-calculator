@@ -34,11 +34,11 @@ void main() {
     await tester.tap(find.text('=  Calculate'));
     await tester.pumpAndSettle();
 
-    expect(find.text('847.46 g'), findsOneWidget);
+    expect(find.text('0.847 kg'), findsOneWidget);
 
     await tester.tap(find.byTooltip('History'));
     await tester.pumpAndSettle();
-    expect(find.text('847.46 g Revit'), findsOneWidget);
+    expect(find.text('0.847 kg Revit'), findsOneWidget);
   });
 
   testWidgets('empty boxes show an error', (tester) async {

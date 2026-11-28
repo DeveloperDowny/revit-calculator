@@ -245,42 +245,42 @@ class _Display extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final cs = Theme.of(context).colorScheme;
+    final dark = Theme.of(context).brightness == Brightness.dark;
+    final bg = dark ? const Color(0xFF1F3317) : const Color(0xFFE2EFDC);
+    final border = dark ? const Color(0xFF6FA344) : const Color(0xFF5B8C34);
+    final text = dark ? const Color(0xFFCDE8BC) : const Color(0xFF3B5E23);
     final r = result;
     return Container(
-      padding: const EdgeInsets.fromLTRB(20, 20, 20, 20),
+      padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 22),
       decoration: BoxDecoration(
-        color: cs.surfaceContainerHighest,
-        borderRadius: BorderRadius.circular(24),
+        color: bg,
+        border: Border.all(color: border, width: 2),
+        borderRadius: BorderRadius.circular(16),
       ),
       child: Column(
-        crossAxisAlignment: CrossAxisAlignment.end,
         children: [
           Text(
-            'Revit needed',
-            style: TextStyle(fontSize: 16, color: cs.onSurfaceVariant),
-          ),
-          const SizedBox(height: 8),
-          FittedBox(
-            fit: BoxFit.scaleDown,
-            alignment: Alignment.centerRight,
-            child: Text(
-              r == null ? '0 g' : '${fmt(r.revitG)} g',
-              key: const Key('result'),
-              style: TextStyle(
-                fontSize: 52,
-                fontWeight: FontWeight.w500,
-                color: cs.onSurface,
-              ),
+            'REVIT REQUIRED (kg)',
+            textAlign: TextAlign.center,
+            style: TextStyle(
+              fontSize: 18,
+              fontWeight: FontWeight.w600,
+              letterSpacing: 0.5,
+              color: text,
             ),
           ),
           const SizedBox(height: 6),
-          Text(
-            r == null
-                ? 'Fill in the boxes, then tap Calculate'
-                : '${fmt(r.revitG / 1000)} kg  ·  ${fmt(r.gross)} gross',
-            textAlign: TextAlign.right,
-            style: TextStyle(fontSize: 16, color: cs.onSurfaceVariant),
+          FittedBox(
+            fit: BoxFit.scaleDown,
+            child: Text(
+              '${kg3(r?.revitG ?? 0)} kg',
+              key: const Key('result'),
+              style: TextStyle(
+                fontSize: 52,
+                fontWeight: FontWeight.w700,
+                color: text,
+              ),
+            ),
           ),
         ],
       ),
@@ -400,7 +400,7 @@ class _HistoryScreenState extends State<HistoryScreen> {
                     contentPadding:
                         const EdgeInsets.symmetric(horizontal: 20, vertical: 6),
                     title: Text(
-                      '${fmt(r.revitG)} g Revit',
+                      '${kg3(r.revitG)} kg Revit',
                       style: const TextStyle(
                         fontSize: 20,
                         fontWeight: FontWeight.w600,

@@ -71,6 +71,9 @@ double? parsePositive(String text) {
   return v;
 }
 
+/// Converts grams to kg and shows exactly 3 decimals, e.g. 847.46 g -> "0.847".
+String kg3(double grams) => (grams / 1000).toStringAsFixed(3);
+
 /// Shows a number with up to 2 decimals and no trailing zeros.
 String fmt(double v) {
   var s = v.toStringAsFixed(2);
